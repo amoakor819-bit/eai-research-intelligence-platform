@@ -1,0 +1,15 @@
+.git
+.github
+node_modules
+dist
+coverage
+.env
+.env.*
+!.env.example
+*.log
+*.pem
+*.key
+*service-account*.json
+*-firebase-adminsdk-*.json
+firebase-admin-key.json
+secrets

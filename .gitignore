@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Deployment secrets and credentials
+*.pem
+*.key
+*service-account*.json
+*-firebase-adminsdk-*.json
+firebase-admin-key.json
+secrets/
+.firebase/

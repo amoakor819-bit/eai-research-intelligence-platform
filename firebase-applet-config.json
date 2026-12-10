@@ -1,0 +1,10 @@
+{
+  "projectId": "eai-ai",
+  "appId": "1:26450160611:web:eai-ai",
+  "authDomain": "eai-ai.firebaseapp.com",
+  "storageBucket": "eai-ai.firebasestorage.app",
+  "messagingSenderId": "26450160611",
+  "firestoreRegion": "nam5",
+  "databaseId": "(default)",
+  "firestoreDatabaseId": "(default)"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Educate Africa Institute",
+  "short_name": "EAI",
+  "description": "Educate Africa Institute (NGO) - Education, Social Equality, Policy Advocacy, and Technology.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F9FAFC",
+  "theme_color": "#0F2137",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "EAI Research Intelligence Platform",
+  "description": "AI-powered institutional platform for research, advocacy, policy analysis, education initiatives, social justice, and social impact.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

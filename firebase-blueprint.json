@@ -1,0 +1,339 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Institutional user profile and RBAC role assignment",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "title": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["administrator", "supervisor", "researcher", "staff"] },
+        "department": { "type": "string" },
+        "organization": { "type": "string" },
+        "orcid": { "type": "string" },
+        "avatarUrl": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "role"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Institutional research project charter and tracking",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "researchLead": { "type": "string" },
+        "leadInvestigatorId": { "type": "string" },
+        "teamMembers": { "type": "array" },
+        "status": { "type": "string", "enum": ["Planning", "Active", "On Hold", "Completed"] },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "grantAmountGHS": { "type": "number" },
+        "progressPercent": { "type": "number" }
+      },
+      "required": ["id", "name", "status"]
+    },
+    "Research": {
+      "title": "Research",
+      "description": "Research drafts, literature reviews, and academic frameworks",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "topic": { "type": "string" },
+        "workflowType": { "type": "string" },
+        "content": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "in_review", "completed"] },
+        "accessLevel": { "type": "string", "enum": ["public", "internal", "restricted"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "title", "authorId", "status"]
+    },
+    "Document": {
+      "title": "Document",
+      "description": "Institutional repository document and synthesized intelligence",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "owner": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "accessLevel": { "type": "string", "enum": ["Public", "Internal", "Restricted", "public", "internal", "restricted"] },
+        "size": { "type": "string" },
+        "dateAdded": { "type": "string" }
+      },
+      "required": ["id", "name", "ownerId"]
+    },
+    "Knowledge": {
+      "title": "Knowledge",
+      "description": "Indexed knowledge base entry for African education and development",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "issuingBody": { "type": "string" },
+        "year": { "type": "number" },
+        "abstract": { "type": "string" }
+      },
+      "required": ["id", "code", "title", "category"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Generated policy briefing, research paper, or executive summary",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string" },
+        "content": { "type": "string" },
+        "author": { "type": "string" },
+        "authorId": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "finalized"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "title", "authorId"]
+    },
+    "Dataset": {
+      "title": "Dataset",
+      "description": "Ingested quantitative microdata and survey dataset",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "uploadedBy": { "type": "string" },
+        "uploadedById": { "type": "string" },
+        "rowCount": { "type": "number" },
+        "columnCount": { "type": "number" },
+        "fileName": { "type": "string" }
+      },
+      "required": ["id", "name", "uploadedBy"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Institutional alert, review notification, or dispatch",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "read": { "type": "boolean" },
+        "userId": { "type": "string" }
+      },
+      "required": ["id", "title", "message", "timestamp", "read"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable institutional action audit trail log entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "actorRole": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" }
+      },
+      "required": ["id", "timestamp", "actorEmail", "action", "details"]
+    },
+    "Evidence": {
+      "title": "Evidence",
+      "description": "Traceable empirical finding, metric, or indicator grounded in institutional sources",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "sourceType": { "type": "string", "enum": ["Dataset", "Research Dossier", "Institutional Knowledge", "Document", "Project Evidence"] },
+        "sourceId": { "type": "string" },
+        "sourceTitle": { "type": "string" },
+        "finding": { "type": "string" },
+        "indicator": { "type": "string" },
+        "value": { "type": "string" },
+        "unit": { "type": "string" },
+        "geographicScope": { "type": "string" },
+        "populationScope": { "type": "string" },
+        "strategicPillar": { "type": "string", "enum": ["Education", "Social Equality & Justice", "Policy Reform & Advocacy", "AI & Emerging Technology"] },
+        "evidenceStatus": { "type": "string", "enum": ["Draft", "Extracted", "Verified", "Superseded"] },
+        "methodology": { "type": "string" },
+        "citation": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "title", "sourceType", "sourceId", "finding", "strategicPillar", "evidenceStatus"]
+    },
+    "InstitutionalIssue": {
+      "title": "InstitutionalIssue",
+      "description": "Institutional issue intelligence connecting research, evidence, projects, knowledge, and reports",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "strategicPillar": { "type": "string", "enum": ["Education", "Social Equality & Justice", "Policy Reform & Advocacy", "AI & Emerging Technology"] },
+        "policyArea": { "type": "string" },
+        "geographicScope": { "type": "string" },
+        "affectedPopulation": { "type": "string" },
+        "status": { "type": "string", "enum": ["Open", "Under Investigation", "Evidence Sufficient", "Evidence Gap", "Monitoring", "Closed"] },
+        "relatedProjectIds": { "type": "array" },
+        "relatedResearchIds": { "type": "array" },
+        "relatedEvidenceIds": { "type": "array" },
+        "relatedReportIds": { "type": "array" },
+        "relatedKnowledgeIds": { "type": "array" },
+        "createdById": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "title", "description", "strategicPillar", "policyArea", "status"]
+    },
+    "PolicyMonitoringItem": {
+      "title": "PolicyMonitoringItem",
+      "description": "Institutional policy, legislative, and regulatory monitoring record for Educate Africa Institute",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "strategicPillar": { "type": "string", "enum": ["Education", "Social Equality & Justice", "Policy Reform & Advocacy", "AI & Emerging Technology"] },
+        "policyArea": { "type": "string" },
+        "monitoringType": { "type": "string", "enum": ["Legislative Bill / Act", "Ministerial Policy / Directive", "Budgetary / Fiscal Allocation", "Regulatory Standard / Framework", "Public Program Implementation", "Judicial / Constitutional Matter", "Continental / Regional Framework"] },
+        "status": { "type": "string", "enum": ["Draft", "Active Monitoring", "Under Review", "Verified", "Escalated", "Archived"] },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+        "institutionOrBody": { "type": "string" },
+        "geographicScope": { "type": "string" },
+        "affectedPopulation": { "type": "string" },
+        "referenceNumberOrCode": { "type": "string" },
+        "sourceUrl": { "type": "string" },
+        "keyDevelopments": { "type": "array" },
+        "policyImplications": { "type": "string" },
+        "advocacyPosition": { "type": "string" },
+        "effectiveOrObservedDate": { "type": "string" },
+        "nextReviewDate": { "type": "string" },
+        "verificationNotes": { "type": "string" },
+        "verifiedBy": { "type": "string" },
+        "verifiedAt": { "type": "string" },
+        "escalatedBy": { "type": "string" },
+        "escalatedAt": { "type": "string" },
+        "escalationReason": { "type": "string" },
+        "relatedIssueIds": { "type": "array" },
+        "relatedResearchIds": { "type": "array" },
+        "relatedEvidenceIds": { "type": "array" },
+        "relatedProjectIds": { "type": "array" },
+        "relatedReportIds": { "type": "array" },
+        "relatedKnowledgeIds": { "type": "array" },
+        "relatedDocumentIds": { "type": "array" },
+        "createdById": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "title", "description", "strategicPillar", "policyArea", "monitoringType", "status", "priority", "institutionOrBody", "geographicScope"]
+    },
+    "ResearchConversation": {
+      "title": "ResearchConversation",
+      "description": "User research conversations in the Global Research Assistant",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "title": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "researchMode": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "summary": { "type": "string" },
+        "sourceIds": { "type": "array" },
+        "visibility": { "type": "string", "enum": ["private", "shared"] },
+        "messageCount": { "type": "number" }
+      },
+      "required": ["id", "ownerId", "title", "createdAt", "updatedAt", "researchMode", "status"]
+    },
+    "ResearchMessage": {
+      "title": "ResearchMessage",
+      "description": "Individual messages within research conversations with citations and epistemic labels",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant", "system"] },
+        "content": { "type": "string" },
+        "citations": { "type": "array" },
+        "sourceIds": { "type": "array" },
+        "epistemicTags": { "type": "array" },
+        "createdAt": { "type": "string" },
+        "metadata": { "type": "object" }
+      },
+      "required": ["id", "conversationId", "ownerId", "role", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and role access controls"
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Institutional research projects"
+    },
+    "/research/{researchId}": {
+      "schema": "Research",
+      "description": "Research dossiers and workflow outputs"
+    },
+    "/documents/{docId}": {
+      "schema": "Document",
+      "description": "Institutional repository documents"
+    },
+    "/knowledge/{itemId}": {
+      "schema": "Knowledge",
+      "description": "Knowledge Centre catalog entries"
+    },
+    "/reports/{reportId}": {
+      "schema": "Report",
+      "description": "Policy and institutional research reports"
+    },
+    "/datasets/{datasetId}": {
+      "schema": "Dataset",
+      "description": "Microdata datasets and analysis artifacts"
+    },
+    "/notifications/{notifId}": {
+      "schema": "Notification",
+      "description": "Institutional communication dispatches and notifications"
+    },
+    "/audit_logs/{logId}": {
+      "schema": "AuditLog",
+      "description": "Tamper-evident audit trail entries"
+    },
+    "/evidence/{evidenceId}": {
+      "schema": "Evidence",
+      "description": "Empirical evidence records grounded in datasets, research, knowledge, documents, and projects"
+    },
+    "/institutional_issues/{issueId}": {
+      "schema": "InstitutionalIssue",
+      "description": "Traceable institutional issues connecting research, evidence, projects, knowledge, and reports for decision support"
+    },
+    "/policy_monitoring/{itemId}": {
+      "schema": "PolicyMonitoringItem",
+      "description": "Institutional policy, legislative, and regulatory monitoring records with cross-pillar traceability"
+    },
+    "/research_conversations/{convId}": {
+      "schema": "ResearchConversation",
+      "description": "User-isolated research conversation sessions"
+    },
+    "/research_messages/{msgId}": {
+      "schema": "ResearchMessage",
+      "description": "User-isolated conversational research messages and assistant responses"
+    }
+  }
+}

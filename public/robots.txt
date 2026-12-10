@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /about
+Allow: /pillars
+Allow: /terms
+Allow: /privacy
+Allow: /contact
+Disallow: /api/
+
+Sitemap: https://eai-ghana.org/sitemap.xml
