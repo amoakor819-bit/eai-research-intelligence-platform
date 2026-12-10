@@ -210,6 +210,18 @@ export const InstitutionalFooter: React.FC<InstitutionalFooterProps> = ({
             <p className="text-[11px] text-slate-400 mt-0.5">
               Registered Non-Governmental Organization • Republic of Ghana
             </p>
+            <p className="text-[11px] text-slate-400 mt-1">
+              Platform designed and built by{' '}
+              <a
+                href="https://amoakor819-bit.github.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#D49A3D] hover:text-white transition-colors font-medium"
+              >
+                Richard Amoako
+              </a>
+              .
+            </p>
           </div>
 
           <div className="flex items-center gap-4 text-xs">

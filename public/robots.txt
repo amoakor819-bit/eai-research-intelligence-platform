@@ -7,4 +7,4 @@ Allow: /privacy
 Allow: /contact
 Disallow: /api/
 
-Sitemap: https://eai-ghana.org/sitemap.xml
+Sitemap: https://eai-research-intelligence-platform.onrender.com/sitemap.xml
